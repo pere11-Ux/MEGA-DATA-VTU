@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MEGA DATA VTU - Enterprise Wholesale Platform</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Free 6.5.1 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body, div, header, nav, button, input, select, span, h1, h2, h3, h4, p, i {
+            transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+        }
+
+        /* Responsive desktop + mobile frame rules */
+        .app-shell {
+            width: 100%;
+            max-width: 448px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-top: 16px;
+                padding-bottom: 16px;
+            }
+            .desktop-frame {
+                min-height: calc(100vh - 32px);
+                border-radius: 28px;
+            }
+        }
+
+        .plan-card {
+            transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        
+        .plan-card:active {
+            transform: scale(0.985);
+        }
+
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-modal {
+            animation: fadeInZoom 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .animate-toast {
+            animation: slideInRight 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .modal-backdrop {
+            background-color: rgba(8, 13, 26, 0.82);
+            backdrop-filter: blur(5px);
+        }
+
+        .profile-card-glow {
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.14);
+        }
+        .dark .profile-card-glow {
+            box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-100 text-slate-900 dark:bg-[#080d19] dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-red-500 selection:text-white">
+
+    <!-- CORNER TOAST NOTIFICATION (TOP-RIGHT) -->
+    <div id="toastNotification" class="fixed top-4 right-4 z-[100] hidden max-w-[310px] bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-200 dark:border-white/20 flex items-center space-x-3 animate-toast">
+        <div id="toastIconWrap" class="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+        </div>
+        <div class="pr-1">
+            <p id="toastTitle" class="text-[10px] font-black uppercase tracking-wider text-slate-400">Notification</p>
+            <p id="toastMessage" class="text-xs font-extrabold leading-snug">Action completed</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER (RESPONSIVE MOBILE + DESKTOP WRAPPER) -->
+    <div id="appContainer" class="app-shell desktop-frame min-h-screen bg-white dark:bg-[#0d1424] shadow-2xl relative flex flex-col justify-between border border-slate-200 dark:border-white/10 overflow-x-clip">
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 1: LANDING PAGE                                                      -->
+        <!-- ========================================================================= -->
+        <div id="viewLanding" class="app-view flex-1 flex flex-col hidden">
+            <!-- LANDING HEADER -->
+            <header class="px-5 py-4 bg-white/90 dark:bg-[#0d1424]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10 flex items-center justify-between sticky top-0 z-40">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center text-white dark:text-slate-900 font-black text-lg shadow-md">
+                        M<span class="text-red-500">.</span>
+                    </div>
+                    <div>
+                        <span class="text-base font-black tracking-tight block leading-none">MEGA DATA</span>
+                        <span class="text-[9px] font-extrabold tracking-widest text-red-500 uppercase">VTU PLATFORM</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20">
+                        <i id="landingThemeIcon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+                    <button onclick="scrollToAuth('login')" class="text-xs font-black bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl hover:opacity-90 transition-all shadow-sm">
+                        Portal
+                    </button>
+                </div>
+            </header>
+
+            <!-- HERO SECTION -->
+            <section class="px-5 pt-8 pb-10 bg-slate-900 dark:bg-[#11192e] text-white relative overflow-hidden border-b border-white/10">
+                <div class="absolute -right-10 -top-10 w-44 h-44 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-10 bottom-0 w-36 h-36 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white">System Online</span>
+                </div>
+
+                <h1 class="text-3xl font-black leading-[1.12] tracking-tight mb-3 text-white">
+                    Instant Enterprise Data &amp; Connectivity.
+                </h1>
+                <p class="text-[13px] text-slate-300 leading-relaxed mb-6">
+                    Empowering heavy data consumers and businesses with uninterrupted high-speed data bundles, 5G hardware, and automated wallet top-ups.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="scrollToAuth('signup')" class="bg-red-600 hover:bg-red-500 text-white py-3.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-red-600/25 active:scale-95">
+                        Create Account
+                    </button>
+                    <button onclick="scrollToAuth('login')" class="bg-white text-slate-900 hover:bg-slate-100 py-3.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95">
+                        Login
+                    </button>
+                </div>
+
+                <!-- TRUST STATS -->
+                <div class="grid grid-cols-3 gap-2 mt-8 pt-6 border-t border-white/10 text-center">
+                    <div>
+                        <span class="block text-lg font-black text-white">99.9%</span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Uptime</span>
+                    </div>
+                    <div class="border-x border-white/10">
+                        <span class="block text-lg font-black text-white">45K+</span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Users</span>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-black text-white">Instant</span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Auto Credit</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AUTHENTICATION FORM CARD -->
+            <section id="authSection" class="px-5 -mt-6 relative z-20">
+                <div class="bg-white dark:bg-[#141d33] rounded-2xl p-5 border border-slate-200 dark:border-white/15 shadow-xl profile-card-glow">
+                    
+                    <!-- TAB TOGGLE -->
+                    <div class="flex bg-slate-100 dark:bg-[#0b1120] p-1 rounded-xl mb-5 border border-slate-200/70 dark:border-white/10">
+                        <button id="authTabSignupBtn" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 rounded-lg text-xs font-extrabold transition-all bg-white text-slate-900 shadow-sm">
+                            Register
+                        </button>
+                        <button id="authTabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                            Sign In
+                        </button>
+                    </div>
+
+                    <!-- SIGN UP FORM (NAME, EMAIL, PASSWORD, PHONE NUMBER) -->
+                    <form id="formSignup" onsubmit="handleSignup(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1 tracking-wide">Full Name</label>
+                            <input type="text" id="signupName" required placeholder="e.g. Samuel Okon" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1 tracking-wide">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="samuel@example.com" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1 tracking-wide">Phone Number</label>
+                            <input type="tel" id="signupPhone" required placeholder="08012345678" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1 tracking-wide">Password</label>
+                            <input type="password" id="signupPassword" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-red-600/20 transition-all mt-2 active:scale-95">
+                            Open Dashboard
+                        </button>
+                    </form>
+
+                    <!-- LOGIN FORM -->
+                    <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-3.5 hidden">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5 tracking-wide">Phone Number</label>
+                            <input type="tel" id="loginPhone" required placeholder="08012345678" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-3 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5 tracking-wide">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-3.5 py-3 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-lg transition-all mt-2 active:scale-95">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ALL AVAILABLE PLANS ON LANDING PAGE (WITH THIN NETWORK BORDERS & IDENTIFICATION) -->
+            <section class="px-5 py-8 space-y-4">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-[10px] font-black uppercase text-red-500 tracking-wider">Live Tariff</span>
+                        <h2 class="text-base font-black">All Available Plans</h2>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-yellow-400 text-black">MTN</span>
+                        <span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-red-600 text-white">AIRTEL</span>
+                        <span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white">GLO</span>
+                    </div>
+                </div>
+
+                <!-- LANDING NETWORK FILTER TABS -->
+                <div class="flex space-x-1.5 bg-slate-100 dark:bg-[#141d33] p-1 rounded-xl border border-slate-200 dark:border-white/10">
+                    <button onclick="switchLandingRatesTab('all', this)" class="landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black bg-white text-slate-900 shadow-sm">ALL</button>
+                    <button onclick="switchLandingRatesTab('mtn', this)" class="landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black text-slate-500 dark:text-slate-300">MTN</button>
+                    <button onclick="switchLandingRatesTab('airtel', this)" class="landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black text-slate-500 dark:text-slate-300">AIRTEL</button>
+                    <button onclick="switchLandingRatesTab('glo', this)" class="landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black text-slate-500 dark:text-slate-300">GLO</button>
+                </div>
+
+                <!-- ALL PLANS LIST (EACH WITH THIN SIGNATURE BORDER & NETWORK TAG) -->
+                <div id="landingPlansList" class="space-y-2.5">
+                    <!-- MTN PLANS -->
+                    <div data-net="mtn" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-yellow-400/55 hover:border-yellow-400 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-yellow-400 text-black font-black text-[10px] flex items-center justify-center flex-shrink-0">MTN</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">11 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-yellow-400/60 text-yellow-300 bg-yellow-400/10">MTN</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦1,000</span>
+                            <span class="text-[9px] font-bold text-yellow-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="mtn" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-yellow-400/55 hover:border-yellow-400 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-yellow-400 text-black font-black text-[10px] flex items-center justify-center flex-shrink-0">MTN</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">35 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-yellow-400/60 text-yellow-300 bg-yellow-400/10">MTN</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦3,000</span>
+                            <span class="text-[9px] font-bold text-yellow-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="mtn" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-yellow-400/55 hover:border-yellow-400 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-yellow-400 text-black font-black text-[10px] flex items-center justify-center flex-shrink-0">MTN</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">UNLIMITED Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-yellow-400/60 text-yellow-300 bg-yellow-400/10">MTN</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦5,000</span>
+                            <span class="text-[9px] font-bold text-yellow-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="mtn" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-yellow-400/75 hover:border-yellow-400 flex items-center justify-between shadow-sm relative overflow-hidden">
+                        <span class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase">Mega</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-yellow-400 text-black font-black text-[10px] flex items-center justify-center flex-shrink-0">MTN</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">6 TB Mega Bundle</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-yellow-400/60 text-yellow-300 bg-yellow-400/10">MTN</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">4 Months Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right pt-1">
+                            <span class="text-xs font-black block">₦28,000</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Instant</span>
+                        </div>
+                    </div>
+
+                    <!-- AIRTEL PLANS -->
+                    <div data-net="airtel" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-red-500/55 hover:border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">AIR</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">12 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-red-500/60 text-red-400 bg-red-500/10">AIRTEL</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦1,000</span>
+                            <span class="text-[9px] font-bold text-red-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="airtel" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-red-500/55 hover:border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">AIR</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">38 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-red-500/60 text-red-400 bg-red-500/10">AIRTEL</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦3,000</span>
+                            <span class="text-[9px] font-bold text-red-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="airtel" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-red-500/55 hover:border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">AIR</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">UNLIMITED Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-red-500/60 text-red-400 bg-red-500/10">AIRTEL</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦5,000</span>
+                            <span class="text-[9px] font-bold text-red-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="airtel" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-red-500/75 hover:border-red-500 flex items-center justify-between shadow-sm relative overflow-hidden">
+                        <span class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase">Mega</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">AIR</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">10 TB Mega Bundle</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-red-500/60 text-red-400 bg-red-500/10">AIRTEL</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">6 Months Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right pt-1">
+                            <span class="text-xs font-black block">₦30,000</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Instant</span>
+                        </div>
+                    </div>
+
+                    <!-- GLO PLANS -->
+                    <div data-net="glo" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-emerald-500/55 hover:border-emerald-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">GLO</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">12 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-emerald-500/60 text-emerald-400 bg-emerald-500/10">GLO</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦1,000</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="glo" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-emerald-500/55 hover:border-emerald-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">GLO</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">65 GB Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-emerald-500/60 text-emerald-400 bg-emerald-500/10">GLO</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦3,500</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="glo" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-emerald-500/55 hover:border-emerald-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">GLO</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">UNLIMITED Data Plan</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-emerald-500/60 text-emerald-400 bg-emerald-500/10">GLO</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">1 Month Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black block">₦6,000</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Select &rarr;</span>
+                        </div>
+                    </div>
+
+                    <div data-net="glo" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-emerald-500/75 hover:border-emerald-500 flex items-center justify-between shadow-sm relative overflow-hidden">
+                        <span class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase">Mega</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">GLO</span>
+                            <div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-extrabold">12 TB Mega Bundle</span>
+                                    <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-emerald-500/60 text-emerald-400 bg-emerald-500/10">GLO</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">6 Months Validity</span>
+                            </div>
+                        </div>
+                        <div class="text-right pt-1">
+                            <span class="text-xs font-black block">₦30,000</span>
+                            <span class="text-[9px] font-bold text-emerald-400">Instant</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FOOTER -->
+            <footer class="p-6 text-center text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] mt-auto">
+                <p class="font-extrabold text-slate-900 dark:text-white mb-1">MEGA DATA VTU &copy; 2026</p>
+                <p>High-Speed Wholesale Data &amp; Telecom Hardware Systems.</p>
+            </footer>
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 2: MAIN DASHBOARD                                                    -->
+        <!-- ========================================================================= -->
+        <div id="viewHome" class="app-view flex-1 flex-col justify-between hidden pb-24">
+            
+            <!-- TOP HEADER -->
+            <header class="px-5 pt-5 pb-4 flex items-center justify-between sticky top-0 z-40 bg-white/90 dark:bg-[#0d1424]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-11 h-11 rounded-full bg-slate-100 dark:bg-white text-slate-900 font-black flex items-center justify-center border border-slate-200 dark:border-white text-sm shadow-sm">
+                            <i class="fa-solid fa-user text-xs"></i>
+                        </div>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0d1424] flex items-center justify-center">
+                            <i class="fa-solid fa-check text-[7px] text-white font-black"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-[9px] font-black text-red-500 tracking-widest uppercase">Verified Account</h1>
+                        <p id="userDisplayName" class="text-sm font-black uppercase truncate max-w-[150px] leading-tight">GUEST</p>
+                        <p id="userDisplayPhone" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">00000000000</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20 transition-all">
+                        <i id="dashboardThemeIcon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+                    <button onclick="handleLogout()" aria-label="Logout" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-white hover:bg-red-500/20 hover:text-red-400 transition-all">
+                        <i class="fa-solid fa-power-off text-xs"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN DASHBOARD CONTENT -->
+            <main class="px-5 space-y-6 pt-5 pb-8">
+
+                <!-- WALLET BALANCE CARD -->
+                <div class="bg-slate-900 dark:bg-[#141d33] rounded-2xl p-5 text-white shadow-xl relative overflow-hidden border border-slate-800 dark:border-white/15">
+                    <div class="absolute -right-10 -top-10 w-36 h-36 bg-red-600/20 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-8 w-28 h-28 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex justify-between items-center mb-2 relative z-10">
+                        <span class="text-[10px] font-extrabold text-slate-300 tracking-widest uppercase">Available Wallet Balance</span>
+                        <button onclick="toggleBalanceVisibility()" aria-label="Toggle Balance Visibility" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                            <i id="balanceEyeIcon" class="fa-regular fa-eye-slash text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-baseline mb-2 relative z-10">
+                        <h2 id="walletBalanceText" class="text-4xl font-black tracking-tight text-white">₦0.00</h2>
+                    </div>
+
+                    <!-- PERSONAL ACCOUNT STATUS NOTICE (ONLY SHOWS IF SET FOR THIS USER) -->
+                    <div id="userStatusNoticeBox" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] font-semibold leading-snug relative z-10">
+                        <i class="fa-solid fa-circle-info mr-1.5 text-amber-400"></i>
+                        <span id="userStatusNoticeText"></span>
+                    </div>
+
+                    <div class="relative z-10 mt-4">
+                        <button onclick="showFundingView()" class="w-full bg-white hover:bg-slate-100 text-slate-900 rounded-xl py-3.5 px-4 flex items-center justify-center space-x-2 text-xs font-black transition-all shadow-lg active:scale-95 group">
+                            <i class="fa-solid fa-plus text-xs text-red-600 group-hover:rotate-90 transition-transform duration-300"></i>
+                            <span class="uppercase tracking-wider">Fund Wallet</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div>
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Quick Actions</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="scrollToPlans()" class="bg-white dark:bg-[#141d33] p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex flex-col items-center justify-center hover:border-white/30 transition-all active:scale-95 group">
+                            <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center mb-2 text-base group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase leading-tight">Data</span>
+                        </button>
+
+                        <button onclick="scrollToRouters()" class="bg-white dark:bg-[#141d33] p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex flex-col items-center justify-center hover:border-white/30 transition-all active:scale-95 group">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center mb-2 text-base group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase leading-tight">Routers</span>
+                        </button>
+
+                        <button onclick="openPayUtilitiesAlert()" class="bg-white dark:bg-[#141d33] p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex flex-col items-center justify-center hover:border-white/30 transition-all active:scale-95 group">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center mb-2 text-base group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase leading-tight">Bills</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AVAILABLE DATA BUNDLES -->
+                <div id="dataPlansSection" class="pt-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Data Bundles</h3>
+                        <span class="text-[9px] font-extrabold text-slate-900 bg-slate-200 dark:bg-white px-2.5 py-1 rounded-md uppercase tracking-wider">Wholesale</span>
+                    </div>
+
+                    <!-- NETWORK TABS -->
+                    <div class="flex space-x-1.5 mb-4 bg-slate-100 dark:bg-[#141d33] p-1 rounded-xl border border-slate-200 dark:border-white/10">
+                        <button onclick="switchTab('mtn', this)" id="tab-mtn" class="tab-btn flex-1 py-2 rounded-lg text-xs font-black bg-white text-slate-900 shadow-sm transition-all">MTN</button>
+                        <button onclick="switchTab('airtel', this)" id="tab-airtel" class="tab-btn flex-1 py-2 rounded-lg text-xs font-black text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">AIRTEL</button>
+                        <button onclick="switchTab('glo', this)" id="tab-glo" class="tab-btn flex-1 py-2 rounded-lg text-xs font-black text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">GLO</button>
+                    </div>
+
+                    <!-- MTN PLANS -->
+                    <div id="content-mtn" class="tab-content space-y-2.5">
+                        <div onclick="openDataPurchaseModal('MTN', 1000, '11 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-400 text-black font-black flex items-center justify-center text-xs">MTN</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">11 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦1,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('MTN', 3000, '35 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-400 text-black font-black flex items-center justify-center text-xs">MTN</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">35 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦3,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('MTN', 5000, 'UNLIMITED BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-400 text-black font-black flex items-center justify-center text-xs">MTN</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">UNLIMITED</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦5,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('MTN', 28000, '6 TB MEGA BUNDLE', '4 Months', true)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/15 flex items-center justify-between cursor-pointer hover:border-white/30 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">Mega</div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-400 text-black font-black flex items-center justify-center text-xs">MTN</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">6 TB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">4 Months</span>
+                                </div>
+                            </div>
+                            <div class="text-right pt-1">
+                                <span class="text-sm font-black block">₦28,000</span>
+                                <span class="text-[9px] font-bold bg-red-600 text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AIRTEL PLANS -->
+                    <div id="content-airtel" class="tab-content hidden space-y-2.5">
+                        <div onclick="openDataPurchaseModal('Airtel', 1000, '12 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-xs">AIR</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">12 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦1,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Airtel', 3000, '38 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-xs">AIR</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">38 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦3,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Airtel', 5000, 'UNLIMITED BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-xs">AIR</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">UNLIMITED</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦5,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Airtel', 30000, '10 TB MEGA BUNDLE', '6 Months', true)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/15 flex items-center justify-between cursor-pointer hover:border-white/30 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">Mega</div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-xs">AIR</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">10 TB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">6 Months</span>
+                                </div>
+                            </div>
+                            <div class="text-right pt-1">
+                                <span class="text-sm font-black block">₦30,000</span>
+                                <span class="text-[9px] font-bold bg-red-600 text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GLO PLANS -->
+                    <div id="content-glo" class="tab-content hidden space-y-2.5">
+                        <div onclick="openDataPurchaseModal('Glo', 1000, '12 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center text-xs">GLO</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">12 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦1,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Glo', 3500, '65 GB BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center text-xs">GLO</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">65 GB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦3,500</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Glo', 6000, 'UNLIMITED BUNDLE', '1 Month', false)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center text-xs">GLO</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">UNLIMITED</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">1 Month</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦6,000</span>
+                                <span class="text-[9px] font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                        <div onclick="openDataPurchaseModal('Glo', 30000, '12 TB MEGA BUNDLE', '6 Months', true)" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/15 flex items-center justify-between cursor-pointer hover:border-white/30 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-white text-slate-900 text-[8px] font-black px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">Mega</div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center text-xs">GLO</div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">12 TB</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">6 Months</span>
+                                </div>
+                            </div>
+                            <div class="text-right pt-1">
+                                <span class="text-sm font-black block">₦30,000</span>
+                                <span class="text-[9px] font-bold bg-red-600 text-white px-2.5 py-1 rounded mt-1 inline-block">Buy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROUTER HARDWARE -->
+                <div id="routerSection" class="pt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Broadband Hardware</h3>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div onclick="openRouterOrderModal('MTN 5G Router', 45000, 'MTN')" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-tower-broadcast"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">MTN 5G Router</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">High-speed connectivity</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦45,000</span>
+                                <span class="text-[9px] font-bold bg-red-600 text-white px-2.5 py-1 rounded mt-1 inline-block">Order</span>
+                            </div>
+                        </div>
+                        <div onclick="openRouterOrderModal('Airtel MiFi', 25000, 'Airtel')" class="plan-card bg-white dark:bg-[#141d33] p-4 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-between cursor-pointer hover:border-white/30">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-wifi"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-extrabold">Airtel MiFi</h4>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Portable pocket WiFi</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-black block">₦25,000</span>
+                                <span class="text-[9px] font-bold bg-red-600 text-white px-2.5 py-1 rounded mt-1 inline-block">Order</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 3: DEDICATED WALLET FUNDING PAGE (SELAR PAYMENT ONLY)                -->
+        <!-- ========================================================================= -->
+        <div id="viewFunding" class="app-view flex-1 flex-col justify-between hidden pb-24">
+            <!-- FUNDING HEADER -->
+            <header class="px-5 pt-5 pb-4 flex items-center justify-between sticky top-0 z-40 bg-white/90 dark:bg-[#0d1424]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+                <div class="flex items-center space-x-3">
+                    <button onclick="showDashboardView()" aria-label="Back to Dashboard" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-sm font-black uppercase tracking-wide leading-tight">Fund Wallet</h1>
+                        <span class="text-[9px] font-bold text-red-500 tracking-wider uppercase block">Selar Checkout</span>
+                    </div>
+                </div>
+                <button onclick="openCustomerSupportModal()" aria-label="Customer Support" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-white flex items-center justify-center hover:bg-slate-200 dark:hover:bg-white/20 transition-all">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                </button>
+            </header>
+
+            <main class="px-5 py-6 space-y-5 flex-1">
+                
+                <!-- SELAR PAYMENT CARD -->
+                <div class="bg-white dark:bg-[#141d33] rounded-2xl border border-slate-200 dark:border-white/15 shadow-xl profile-card-glow overflow-hidden">
+                    
+                    <!-- Card Header -->
+                    <div class="px-5 py-4 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-slate-50 dark:bg-white/[0.03]">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-lock text-sm"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xs font-black uppercase tracking-wider">Selar Payment Option</h2>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Official Checkout Portal</span>
+                            </div>
+                        </div>
+                        <span class="text-[9px] font-black px-2.5 py-1 rounded-full text-slate-900 bg-slate-200 dark:bg-white uppercase tracking-wider">Active</span>
+                    </div>
+
+                    <!-- Checkout Details -->
+                    <div class="p-5 space-y-4">
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Complete your wallet funding securely through <strong class="text-slate-900 dark:text-white">Selar</strong>. Use the link below to open the payment page and finish checkout.
+                        </p>
+
+                        <div class="bg-slate-50 dark:bg-[#0b1120] rounded-xl p-4 border border-slate-200 dark:border-white/15 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-slate-500 dark:text-slate-300 uppercase tracking-wider">Selar Checkout Link</span>
+                                <span class="text-[8px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded uppercase tracking-wider flex-shrink-0">Verified</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#141d33] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-white/10">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white truncate select-all">https://selar.com/s223241p51</span>
+                                <button type="button" onclick="copyToClipboard('https://selar.com/s223241p51')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-wider flex items-center space-x-1.5 active:scale-95 transition-transform flex-shrink-0">
+                                    <i class="fa-regular fa-copy text-[10px]"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="https://selar.com/s223241p51" target="_blank" rel="noopener noreferrer" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg shadow-red-600/20 transition-all active:scale-95 flex items-center justify-center space-x-2">
+                            <span>Pay with Selar</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+
+                        <div class="pt-3 border-t border-slate-100 dark:border-white/10 space-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+                            <p><strong class="text-slate-800 dark:text-slate-200">1.</strong> Tap <strong class="text-slate-800 dark:text-slate-200">Pay with Selar</strong> to open the checkout page.</p>
+                            <p><strong class="text-slate-800 dark:text-slate-200">2.</strong> Complete payment using your account phone number or email.</p>
+                            <p><strong class="text-slate-800 dark:text-slate-200">3.</strong> Return here and tap the eye icon on your wallet card once credited.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- BOTTOM NAVIGATION BAR                                                     -->
+        <!-- ========================================================================= -->
+        <nav id="bottomNav" class="app-shell fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#0d1424]/95 backdrop-blur-lg border-t border-slate-200 dark:border-white/10 px-6 py-3 flex items-center justify-between z-40 hidden shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.3)] md:rounded-b-[28px] md:mb-4">
+            
+            <button onclick="showDashboardView()" id="nav-home" class="flex flex-col items-center justify-center space-y-1 text-red-600 dark:text-white transition-all group">
+                <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-white text-red-600 dark:text-slate-900 flex items-center justify-center group-active:scale-90 transition-transform">
+                    <i class="fa-solid fa-house text-xs"></i>
+                </div>
+                <span class="text-[9px] font-black uppercase tracking-wider">Home</span>
+            </button>
+            
+            <button onclick="showDashboardView(); setTimeout(scrollToPlans, 100);" id="nav-plans" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-white/10 group-active:scale-90 transition-all">
+                    <i class="fa-solid fa-wifi text-xs"></i>
+                </div>
+                <span class="text-[9px] font-bold uppercase tracking-wider">Data Plans</span>
+            </button>
+            
+            <button onclick="showDashboardView(); setTimeout(scrollToRouters, 100);" id="nav-routers" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-white/10 group-active:scale-90 transition-all">
+                    <i class="fa-solid fa-tower-broadcast text-xs"></i>
+                </div>
+                <span class="text-[9px] font-bold uppercase tracking-wider">Routers</span>
+            </button>
+            
+            <button onclick="showFundingView()" id="nav-funding" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-white/10 group-active:scale-90 transition-all">
+                    <i class="fa-solid fa-wallet text-xs"></i>
+                </div>
+                <span class="text-[9px] font-bold uppercase tracking-wider">Fund</span>
+            </button>
+            
+        </nav>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODALS                                                                    -->
+    <!-- ========================================================================= -->
+
+    <!-- DATA PURCHASE MODAL -->
+    <div id="modalDataPurchase" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/15 relative animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-black">Confirm Purchase</h3>
+                <button onclick="closeModal('modalDataPurchase')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-white/10 mb-5">
+                <div class="flex justify-between text-xs mb-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Network</span>
+                    <span class="font-black" id="modalPlanNetwork">MTN</span>
+                </div>
+                <div class="flex justify-between text-xs mb-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Plan</span>
+                    <span class="font-black" id="modalPlanCapacity">11 GB</span>
+                </div>
+                <div class="flex justify-between text-xs mb-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Validity</span>
+                    <span class="font-black" id="modalPlanValidity">1 Month</span>
+                </div>
+                <div class="flex justify-between text-sm pt-3 border-t border-slate-200 dark:border-white/10 mt-1">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Total</span>
+                    <span class="font-black text-red-500" id="modalPlanPrice">₦1,000</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleConfirmDataPurchase(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5">Recipient Phone</label>
+                    <input type="tel" id="purchasePhone" required placeholder="08012345678" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5">Account Password</label>
+                    <input type="password" id="purchasePassword" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg transition-all mt-2 active:scale-95">
+                    Pay Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ROUTER ORDER MODAL -->
+    <div id="modalRouterOrder" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/15 relative animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-black">Order Hardware</h3>
+                <button onclick="closeModal('modalRouterOrder')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-white/10 mb-5">
+                <div class="flex justify-between text-xs mb-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Product</span>
+                    <span class="font-black" id="routerOrderTitle">MTN 5G Router</span>
+                </div>
+                <div class="flex justify-between text-sm pt-3 border-t border-slate-200 dark:border-white/10 mt-1">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Price</span>
+                    <span class="font-black text-red-500" id="routerOrderPrice">₦45,000</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleRouterOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5">Full Name</label>
+                    <input type="text" id="routerClientName" required placeholder="Samuel Okon" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1.5">Phone Number</label>
+                    <input type="tel" id="routerClientPhone" required placeholder="08012345678" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg transition-all mt-2 active:scale-95">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TRANSACTION FAILED (INSUFFICIENT FUNDS) MODAL -->
+    <div id="modalTxFailed" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/15 text-center relative animate-modal">
+            <div class="w-16 h-16 rounded-full bg-red-500/15 text-red-500 flex items-center justify-center mx-auto mb-4 text-3xl border border-red-500/30">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+
+            <h3 class="text-lg font-black text-slate-900 dark:text-white">Transaction Failed</h3>
+            <p class="text-sm text-red-500 font-extrabold mt-1">Insufficient Wallet Balance!</p>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-2 leading-relaxed">
+                Your available wallet balance is not sufficient for this plan. Please fund your wallet via Selar before making this purchase.
+            </p>
+
+            <div class="pt-5 flex space-x-3">
+                <button onclick="closeModal('modalTxFailed')" class="flex-1 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white font-bold text-xs py-3.5 rounded-xl hover:bg-slate-200 dark:hover:bg-white/15 transition-all">
+                    Dismiss
+                </button>
+                <a href="https://selar.com/s223241p51" target="_blank" rel="noopener noreferrer" onclick="closeModal('modalTxFailed');" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg shadow-red-600/20 transition-all flex items-center justify-center">
+                    Fund via Selar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAN ELIGIBILITY NOTICE MODAL -->
+    <div id="modalPlanEligibility" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/20 text-center relative animate-modal">
+            <div class="w-16 h-16 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3 text-3xl border border-amber-400/30">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <h3 class="text-lg font-black text-slate-900 dark:text-white">Currently Not Eligible for This Plan</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                You are currently not eligible for this plan. Please wait a period of <strong class="text-slate-900 dark:text-white underline decoration-amber-400">one (1) month</strong> to be fully eligible to purchase this plan at any time.
+            </p>
+
+            <!-- OBVIOUS STANDOUT BETTER OPTION BOX -->
+            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-emerald-500/10 to-white/5 border-2 border-emerald-400 text-left shadow-lg">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-400 text-slate-950">Better Instant Option</span>
+                    <span class="text-[10px] font-black text-emerald-300"><i class="fa-solid fa-bolt mr-1"></i>Zero Wait</span>
+                </div>
+                <h4 class="text-sm font-black text-white leading-snug">Upgrade to a Higher Mega Bundle Plan</h4>
+                <p class="text-[11px] text-emerald-100/90 mt-1 leading-relaxed">
+                    Select a <strong class="text-white">higher plan</strong> (6 TB, 10 TB, or 12 TB Mega Bundle) and enjoy <strong class="text-white">active bundles instantly without any delay</strong>.
+                </p>
+            </div>
+
+            <div class="pt-5 flex space-x-3">
+                <button onclick="closeModal('modalPlanEligibility')" class="flex-1 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white font-bold text-xs py-3.5 rounded-xl hover:bg-slate-200 dark:hover:bg-white/15 transition-all">
+                    Close
+                </button>
+                <button onclick="closeModal('modalPlanEligibility'); showDashboardView(); setTimeout(scrollToPlans, 120);" class="flex-1 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all">
+                    Choose Higher Plan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTHER ALERTS -->
+    <div id="modalUtilityAlert" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/15 text-center relative animate-modal">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center mx-auto mb-4 text-3xl border border-slate-200 dark:border-white/15">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h3 class="text-base font-black">Coming Soon</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-2 leading-relaxed mb-5">
+                Utility bill payments will be available in the next update. For urgent assistance, contact support.
+            </p>
+            <button onclick="closeModal('modalUtilityAlert')" class="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase py-3.5 rounded-xl hover:opacity-90 transition-all">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <div id="modalSupport" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/15 text-center relative animate-modal">
+            <div class="w-16 h-16 rounded-full bg-red-500/15 text-red-500 flex items-center justify-center mx-auto mb-4 text-3xl border border-red-500/30">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="text-base font-black">Customer Support</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-2 leading-relaxed mb-5">
+                Our support team is available 24/7. Send us an email and we'll respond as soon as possible.
+            </p>
+            <a href="mailto:Customersmanagement347@gmail.com?subject=Customer%20Support%20Inquiry" class="inline-block w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs py-3.5 rounded-xl shadow-lg transition-all mb-2">
+                Customersmanagement347@gmail.com
+            </a>
+            <button onclick="closeModal('modalSupport')" class="w-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white font-bold text-xs py-3 rounded-xl hover:bg-slate-200 dark:hover:bg-white/15 transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const SELAR_CHECKOUT_URL = "https://selar.com/s223241p51";
+
+        const USER_ACCOUNTS = {
+            "09078915592": { name: "Valued Customer", balance: 1000, notice: "ACCOUNT FUNDED" },
+            "07042455506": { name: "Valued Customer", balance: 2500, notice: "ACCOUNT FUNDED" }
+        };
+
+        function normalizePhone(raw) {
+            return String(raw || "").replace(/\s+/g, "").replace(/^\+234/, "0");
+        }
+
+        // =========================================================================
+        // GLOBAL STATE
+        // =========================================================================
+        let currentUser = null;
+        let isBalanceVisible = false;
+        let currentBalance = 0.00;
+        let selectedPurchase = { network: "", price: 0, capacity: "", validity: "", isMega: false };
+        let selectedRouterPrice = 0;
+
+        // =========================================================================
+        // INITIALIZATION (DARK MODE DEFAULT WITH SUBTLE WHITE ACCENTS)
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcons('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcons('dark');
+            }
+
+            const savedUser = localStorage.getItem('megaDataUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                syncUserAccountData();
+                showDashboardView();
+            } else {
+                showLandingView();
+            }
+        });
+
+        function syncUserAccountData() {
+            if (!currentUser || !currentUser.phone) {
+                currentBalance = 0;
+                return;
+            }
+            const cleanPhone = normalizePhone(currentUser.phone);
+            const record = USER_ACCOUNTS[cleanPhone];
+
+            if (record) {
+                currentBalance = Number(record.balance || 0);
+                const noticeBox = document.getElementById('userStatusNoticeBox');
+                const noticeText = document.getElementById('userStatusNoticeText');
+                if (record.notice && record.notice.trim() !== "") {
+                    noticeText.innerText = record.notice;
+                    noticeBox.classList.remove('hidden');
+                } else {
+                    noticeBox.classList.add('hidden');
+                }
+            } else {
+                currentBalance = 0;
+                const noticeBox = document.getElementById('userStatusNoticeBox');
+                if (noticeBox) noticeBox.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcons('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcons('dark');
+            }
+        }
+
+        function updateThemeIcons(mode) {
+            const landingIcon = document.getElementById('landingThemeIcon');
+            const dashIcon = document.getElementById('dashboardThemeIcon');
+            if (mode === 'dark') {
+                if (landingIcon) landingIcon.className = "fa-solid fa-sun text-sm";
+                if (dashIcon) dashIcon.className = "fa-solid fa-sun text-sm";
+            } else {
+                if (landingIcon) landingIcon.className = "fa-solid fa-moon text-sm";
+                if (dashIcon) dashIcon.className = "fa-solid fa-moon text-sm";
+            }
+        }
+
+        // =========================================================================
+        // VIEWS & NAVIGATION
+        // =========================================================================
+        function showLandingView() {
+            document.getElementById('viewLanding').classList.remove('hidden');
+            document.getElementById('viewHome').classList.add('hidden');
+            document.getElementById('viewHome').classList.remove('flex');
+            document.getElementById('viewFunding').classList.add('hidden');
+            document.getElementById('viewFunding').classList.remove('flex');
+            document.getElementById('bottomNav').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showDashboardView() {
+            syncUserAccountData();
+            document.getElementById('viewLanding').classList.add('hidden');
+            document.getElementById('viewFunding').classList.add('hidden');
+            document.getElementById('viewFunding').classList.remove('flex');
+            
+            document.getElementById('viewHome').classList.remove('hidden');
+            document.getElementById('viewHome').classList.add('flex');
+            document.getElementById('bottomNav').classList.remove('hidden');
+
+            if (currentUser) {
+                document.getElementById('userDisplayName').innerText = currentUser.name || "USER";
+                document.getElementById('userDisplayPhone').innerText = normalizePhone(currentUser.phone);
+            }
+            updateBalanceDisplay();
+            updateNavState('home');
+            window.scrollTo(0, 0);
+        }
+
+        function showFundingView() {
+            document.getElementById('viewLanding').classList.add('hidden');
+            document.getElementById('viewHome').classList.add('hidden');
+            document.getElementById('viewHome').classList.remove('flex');
+            
+            document.getElementById('viewFunding').classList.remove('hidden');
+            document.getElementById('viewFunding').classList.add('flex');
+            document.getElementById('bottomNav').classList.remove('hidden');
+            
+            updateNavState('funding');
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavState(activeTab) {
+            const buttons = ['home', 'plans', 'routers', 'funding'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`nav-${btn}`);
+                const iconBox = el.querySelector('div');
+                const text = el.querySelector('span');
+
+                el.className = "flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group";
+                iconBox.className = "w-8 h-8 rounded-xl flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-white/10 group-active:scale-90 transition-all";
+                text.className = "text-[9px] font-bold uppercase tracking-wider";
+
+                if (btn === activeTab) {
+                    el.className = "flex flex-col items-center justify-center space-y-1 text-red-600 dark:text-white transition-all group";
+                    iconBox.className = "w-8 h-8 rounded-xl bg-red-50 dark:bg-white text-red-600 dark:text-slate-900 flex items-center justify-center group-active:scale-90 transition-transform";
+                    text.className = "text-[9px] font-black uppercase tracking-wider";
+                }
+            });
+        }
+
+        // =========================================================================
+        // AUTHENTICATION
+        // =========================================================================
+        function switchAuthTab(tab) {
+            const signupBtn = document.getElementById('authTabSignupBtn');
+            const loginBtn = document.getElementById('authTabLoginBtn');
+            const signupForm = document.getElementById('formSignup');
+            const loginForm = document.getElementById('formLogin');
+
+            if (tab === 'signup') {
+                signupBtn.className = "flex-1 py-2.5 rounded-lg text-xs font-extrabold transition-all bg-white text-slate-900 shadow-sm";
+                loginBtn.className = "flex-1 py-2.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            } else {
+                loginBtn.className = "flex-1 py-2.5 rounded-lg text-xs font-extrabold transition-all bg-white text-slate-900 shadow-sm";
+                signupBtn.className = "flex-1 py-2.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            }
+        }
+
+        function scrollToAuth(tab) {
+            switchAuthTab(tab);
+            document.getElementById('authSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = normalizePhone(document.getElementById('signupPhone').value);
+            const password = document.getElementById('signupPassword').value;
+
+            if (!name || !email || !phone || !password) return showToast("Please fill all fields", "error");
+
+            currentUser = { name, email, phone, password };
+            localStorage.setItem('megaDataUser', JSON.stringify(currentUser));
+            showToast("Account Created Successfully!", "success");
+            showDashboardView();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const phone = normalizePhone(document.getElementById('loginPhone').value);
+            const password = document.getElementById('loginPassword').value;
+
+            if (!phone || !password) return showToast("Please enter phone & password", "error");
+
+            const existingRecord = USER_ACCOUNTS[phone];
+            const displayName = existingRecord && existingRecord.name && !existingRecord.name.startsWith("Slot ")
+                ? existingRecord.name
+                : "Valued Customer";
+
+            currentUser = { name: displayName, phone, password };
+            localStorage.setItem('megaDataUser', JSON.stringify(currentUser));
+            showToast("Logged In Successfully!", "success");
+            showDashboardView();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('megaDataUser');
+            currentUser = null;
+            currentBalance = 0;
+            isBalanceVisible = false;
+            showToast("Logged out safely.", "info");
+            showLandingView();
+        }
+
+        // =========================================================================
+        // EYE ICON BALANCE SEARCH & TABS
+        // =========================================================================
+        function toggleBalanceVisibility() {
+            isBalanceVisible = !isBalanceVisible;
+            if (isBalanceVisible) {
+                syncUserAccountData();
+            }
+            updateBalanceDisplay();
+        }
+
+        function updateBalanceDisplay() {
+            const balanceEl = document.getElementById('walletBalanceText');
+            const eyeIcon = document.getElementById('balanceEyeIcon');
+
+            if (isBalanceVisible) {
+                balanceEl.innerText = `₦${currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+                eyeIcon.className = "fa-regular fa-eye text-xs";
+            } else {
+                balanceEl.innerText = "₦••••••";
+                eyeIcon.className = "fa-regular fa-eye-slash text-xs";
+            }
+        }
+
+        function switchLandingRatesTab(network, element) {
+            document.querySelectorAll('.landing-rate-btn').forEach(btn => {
+                btn.className = "landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black text-slate-500 dark:text-slate-300";
+            });
+            element.className = "landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black bg-white text-slate-900 shadow-sm";
+
+            document.querySelectorAll('.landing-plan-item').forEach(item => {
+                if (network === 'all' || item.getAttribute('data-net') === network) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        function switchTab(network, element) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-2 rounded-lg text-xs font-black text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+            });
+            document.getElementById(`content-${network}`).classList.remove('hidden');
+            element.className = "tab-btn flex-1 py-2 rounded-lg text-xs font-black bg-white text-slate-900 shadow-sm transition-all";
+        }
+
+        // =========================================================================
+        // DATA & HARDWARE PURCHASE LOGIC
+        // =========================================================================
+        function openDataPurchaseModal(network, price, capacity, validity, isMega) {
+            selectedPurchase = { network, price, capacity, validity, isMega: Boolean(isMega) };
+            document.getElementById('modalPlanNetwork').innerText = network;
+            document.getElementById('modalPlanCapacity').innerText = capacity;
+            document.getElementById('modalPlanValidity').innerText = validity;
+            document.getElementById('modalPlanPrice').innerText = `₦${price.toLocaleString()}`;
+            if (currentUser && currentUser.phone) {
+                document.getElementById('purchasePhone').value = normalizePhone(currentUser.phone);
+            }
+            openModal('modalDataPurchase');
+        }
+
+        function handleConfirmDataPurchase(event) {
+            event.preventDefault();
+            syncUserAccountData();
+            closeModal('modalDataPurchase');
+
+            setTimeout(() => {
+                if (currentBalance < selectedPurchase.price) {
+                    showToast("Insufficient Wallet Balance", "error");
+                    openModal('modalTxFailed');
+                    return;
+                }
+
+                showToast("Plan Eligibility Notice", "info");
+                openModal('modalPlanEligibility');
+            }, 200);
+        }
+
+        function openRouterOrderModal(title, price, network) {
+            selectedRouterPrice = Number(price || 0);
+            document.getElementById('routerOrderTitle').innerText = title;
+            document.getElementById('routerOrderPrice').innerText = `₦${selectedRouterPrice.toLocaleString()}`;
+            if (currentUser && currentUser.name) {
+                document.getElementById('routerClientName').value = currentUser.name;
+            }
+            if (currentUser && currentUser.phone) {
+                document.getElementById('routerClientPhone').value = normalizePhone(currentUser.phone);
+            }
+            openModal('modalRouterOrder');
+        }
+
+        function handleRouterOrderSubmit(event) {
+            event.preventDefault();
+            syncUserAccountData();
+            closeModal('modalRouterOrder');
+
+            setTimeout(() => {
+                if (currentBalance < selectedRouterPrice) {
+                    showToast("Insufficient Wallet Balance", "error");
+                    openModal('modalTxFailed');
+                } else {
+                    openModal('modalPlanEligibility');
+                }
+            }, 200);
+        }
+
+        // =========================================================================
+        // SUPPORT, MODALS & CORNER TOAST UTILITIES
+        // =========================================================================
+        function openPayUtilitiesAlert() { openModal('modalUtilityAlert'); }
+        function openCustomerSupportModal() { openModal('modalSupport'); }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function scrollToPlans() {
+            const el = document.getElementById('dataPlansSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToRouters() {
+            const el = document.getElementById('routerSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast("Selar Link Copied!", "success");
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Selar Link Copied!", "success");
+        }
+
+        let toastTimer = null;
+        function showToast(msg, type = "info") {
+            const toast = document.getElementById('toastNotification');
+            const titleEl = document.getElementById('toastTitle');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            const iconWrap = document.getElementById('toastIconWrap');
+
+            msgEl.innerText = msg;
+
+            if (type === "success") {
+                titleEl.innerText = "Success";
+                iconWrap.className = "w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0";
+                iconEl.className = "fa-solid fa-circle-check text-emerald-500 text-sm";
+            } else if (type === "error") {
+                titleEl.innerText = "Alert";
+                iconWrap.className = "w-8 h-8 rounded-xl bg-red-500/15 flex items-center justify-center flex-shrink-0";
+                iconEl.className = "fa-solid fa-circle-exclamation text-red-500 text-sm";
+            } else {
+                titleEl.innerText = "Notice";
+                iconWrap.className = "w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center flex-shrink-0";
+                iconEl.className = "fa-solid fa-circle-info text-amber-400 text-sm";
+            }
+
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+    </script>
+</body>
+</html>
