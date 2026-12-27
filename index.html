@@ -840,8 +840,23 @@
                     <!-- Checkout Details -->
                     <div class="p-5 space-y-4">
                         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Complete your wallet funding securely through <strong class="text-slate-900 dark:text-white">Selar</strong>. Tap the button below to open the payment page.
+                            Complete your wallet funding securely through <strong class="text-slate-900 dark:text-white">Selar</strong>. Use the link below to open the payment page and finish checkout.
                         </p>
+
+                        <div class="bg-slate-50 dark:bg-[#0b1120] rounded-xl p-4 border border-slate-200 dark:border-white/15 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-slate-500 dark:text-slate-300 uppercase tracking-wider">Selar Checkout Link</span>
+                                <span class="text-[8px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded uppercase tracking-wider flex-shrink-0">Verified</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#141d33] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-white/10">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white truncate select-all">https://selar.com/s223241p51</span>
+                                <button type="button" onclick="copyToClipboard('https://selar.com/s223241p51')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-wider flex items-center space-x-1.5 active:scale-95 transition-transform flex-shrink-0">
+                                    <i class="fa-regular fa-copy text-[10px]"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
 
                         <a href="https://selar.com/s223241p51" target="_blank" rel="noopener noreferrer" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg shadow-red-600/20 transition-all active:scale-95 flex items-center justify-center space-x-2">
                             <span>Pay with Selar</span>
@@ -849,9 +864,9 @@
                         </a>
 
                         <div class="pt-3 border-t border-slate-100 dark:border-white/10 space-y-2 text-[11px] text-slate-500 dark:text-slate-400">
-                            <p><strong class="text-slate-800 dark:text-slate-200">1.</strong> Tap Pay with Selar to open the payment page.</p>
-                            <p><strong class="text-slate-800 dark:text-slate-200">2.</strong> Under the fund account section, click on buy now</p>
-                            <p><strong class="text-slate-800 dark:text-slate-200">3.</strong> Click the (+) button to increase or decrease the amount of money you wish to transfer..</p>
+                            <p><strong class="text-slate-800 dark:text-slate-200">1.</strong> Tap <strong class="text-slate-800 dark:text-slate-200">Pay with Selar</strong> to open the checkout page.</p>
+                            <p><strong class="text-slate-800 dark:text-slate-200">2.</strong> Complete payment using your account phone number or email.</p>
+                            <p><strong class="text-slate-800 dark:text-slate-200">3.</strong> Return here and tap the eye icon on your wallet card once credited.</p>
                         </div>
                     </div>
                 </div>
@@ -1423,6 +1438,26 @@
         function scrollToRouters() {
             const el = document.getElementById('routerSection');
             if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast("Selar Link Copied!", "success");
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Selar Link Copied!", "success");
         }
 
         let toastTimer = null;
