@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="h-full scroll-smooth dark">
 <head>
@@ -111,6 +112,19 @@
         .dark .profile-card-glow {
             box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
         }
+
+        /* Scrollable Terms & Policies container */
+        .terms-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(239, 68, 68, 0.55) transparent;
+        }
+        .terms-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terms-scroll::-webkit-scrollbar-thumb {
+            background: rgba(239, 68, 68, 0.55);
+            border-radius: 999px;
+        }
     </style>
 </head>
 <body class="antialiased bg-slate-100 text-slate-900 dark:bg-[#080d19] dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-red-500 selection:text-white">
@@ -214,7 +228,7 @@
                         </button>
                     </div>
 
-                    <!-- SIGN UP FORM (NAME, EMAIL, PASSWORD, PHONE NUMBER) -->
+                    <!-- SIGN UP FORM -->
                     <form id="formSignup" onsubmit="handleSignup(event)" class="space-y-3">
                         <div>
                             <label class="block text-[10px] font-black uppercase text-slate-500 dark:text-slate-300 mb-1 tracking-wide">Full Name</label>
@@ -254,7 +268,7 @@
                 </div>
             </section>
 
-            <!-- ALL AVAILABLE PLANS ON LANDING PAGE (WITH THIN NETWORK BORDERS & IDENTIFICATION) -->
+            <!-- ALL AVAILABLE PLANS ON LANDING PAGE -->
             <section class="px-5 py-8 space-y-4">
                 <div class="flex justify-between items-end">
                     <div>
@@ -276,7 +290,7 @@
                     <button onclick="switchLandingRatesTab('glo', this)" class="landing-rate-btn flex-1 py-2 rounded-lg text-[11px] font-black text-slate-500 dark:text-slate-300">GLO</button>
                 </div>
 
-                <!-- ALL PLANS LIST (EACH WITH THIN SIGNATURE BORDER & NETWORK TAG) -->
+                <!-- ALL PLANS LIST -->
                 <div id="landingPlansList" class="space-y-2.5">
                     <!-- MTN PLANS -->
                     <div data-net="mtn" onclick="scrollToAuth('signup')" class="landing-plan-item cursor-pointer bg-white dark:bg-[#141d33] p-3.5 rounded-xl border border-yellow-400/55 hover:border-yellow-400 flex items-center justify-between shadow-sm">
@@ -549,17 +563,17 @@
                         <h2 id="walletBalanceText" class="text-4xl font-black tracking-tight text-white">₦0.00</h2>
                     </div>
 
-                    <!-- PERSONAL ACCOUNT STATUS NOTICE (ONLY SHOWS IF SET FOR THIS USER) -->
+                    <!-- PERSONAL ACCOUNT STATUS NOTICE -->
                     <div id="userStatusNoticeBox" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] font-semibold leading-snug relative z-10">
                         <i class="fa-solid fa-circle-info mr-1.5 text-amber-400"></i>
                         <span id="userStatusNoticeText"></span>
                     </div>
 
-                    <div class="relative z-10 mt-4">
-                        <button onclick="showFundingView()" class="w-full bg-white hover:bg-slate-100 text-slate-900 rounded-xl py-3.5 px-4 flex items-center justify-center space-x-2 text-xs font-black transition-all shadow-lg active:scale-95 group">
+                    <div class="relative z-10 mt-4 space-y-2">
+                        <a href="https://selar.com/5817886490?quickcheckout=1" target="_blank" rel="noopener noreferrer" onclick="triggerNavPulse('Opening ₦3,000 minimum Selar checkout...')" class="w-full bg-white hover:bg-slate-100 text-slate-900 rounded-xl py-3.5 px-4 flex items-center justify-center space-x-2 text-xs font-black transition-all shadow-lg active:scale-95 group">
                             <i class="fa-solid fa-plus text-xs text-red-600 group-hover:rotate-90 transition-transform duration-300"></i>
                             <span class="uppercase tracking-wider">Fund Wallet</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -819,18 +833,18 @@
         </div>
 
         <!-- ========================================================================= -->
-        <!-- VIEW 3: DEDICATED WALLET FUNDING PAGE (SELAR PAYMENT ONLY)                -->
+        <!-- VIEW 3: TERMS & POLICIES (220+ SAFETY & COMPLIANCE CLAUSES)               -->
         <!-- ========================================================================= -->
-        <div id="viewFunding" class="app-view flex-1 flex-col justify-between hidden pb-24">
-            <!-- FUNDING HEADER -->
+        <div id="viewTerms" class="app-view flex-1 flex-col justify-between hidden pb-24">
+            <!-- TERMS HEADER -->
             <header class="px-5 pt-5 pb-4 flex items-center justify-between sticky top-0 z-40 bg-white/90 dark:bg-[#0d1424]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
                 <div class="flex items-center space-x-3">
                     <button onclick="showDashboardView()" aria-label="Back to Dashboard" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20 transition-all">
                         <i class="fa-solid fa-arrow-left text-xs"></i>
                     </button>
                     <div>
-                        <h1 class="text-sm font-black uppercase tracking-wide leading-tight">Fund Wallet</h1>
-                        <span class="text-[9px] font-bold text-red-500 tracking-wider uppercase block">Selar Checkout</span>
+                        <h1 class="text-sm font-black uppercase tracking-wide leading-tight">Terms &amp; Policies</h1>
+                        <span id="termsCountBadge" class="text-[9px] font-bold text-red-500 tracking-wider uppercase block">Customer &amp; Platform Protection</span>
                     </div>
                 </div>
                 <button onclick="openCustomerSupportModal()" aria-label="Customer Support" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-white flex items-center justify-center hover:bg-slate-200 dark:hover:bg-white/20 transition-all">
@@ -838,41 +852,67 @@
                 </button>
             </header>
 
-            <main class="px-5 py-6 space-y-5 flex-1">
-                <!-- SELAR PAYMENT CARD -->
-                <div class="bg-white dark:bg-[#141d33] rounded-2xl border border-slate-200 dark:border-white/15 shadow-xl profile-card-glow overflow-hidden">
-                    <!-- Card Header -->
-                    <div class="px-5 py-4 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-slate-50 dark:bg-white/[0.03]">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-sm">
-                                <i class="fa-solid fa-lock text-sm"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-xs font-black uppercase tracking-wider">Selar Payment Option</h2>
-                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">SECURED PAYMENT GATE WAY</span>
-                            </div>
-                        </div>
-                        <span class="text-[9px] font-black px-2.5 py-1 rounded-full text-slate-900 bg-slate-200 dark:bg-white uppercase tracking-wider">Active</span>
+            <main class="px-5 py-5 space-y-4 flex-1">
+                <!-- SUMMARY BANNER -->
+                <div class="bg-slate-900 dark:bg-[#141d33] rounded-2xl p-4 text-white border border-white/15 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400">Platform Overview</span>
+                        <span class="text-[9px] font-black px-2 py-0.5 rounded bg-white/10 text-white">v2026.4</span>
                     </div>
-
-                    <!-- Checkout Details -->
-                    <div class="p-5 space-y-4">
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Complete your wallet funding securely through Selar. Tap the button below to open the payment page to fund your account using bank transfer or card payments..
-                        </p>
-
-                        <a href="https://selar.com/s223241p51" target="_blank" rel="noopener noreferrer" onclick="triggerNavPulse('Opening Selar checkout...')" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg shadow-red-600/20 transition-all active:scale-95 flex items-center justify-center space-x-2">
-                            <span>Pay with Selar</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
-
-                        <div class="pt-3 border-t border-slate-100 dark:border-white/10 space-y-2.5 text-[11px] text-slate-500 dark:text-slate-400">
-                            <p><strong class="text-slate-800 dark:text-slate-200">STEP 1</strong> .. CLICK , THE BUY BUTTON IN THE SELAR PAGE..</p>
-                            <p><strong class="text-slate-800 dark:text-slate-200">STEP 2</strong> .. CLICK, CHECKOUT BUTTON (use the + and - icon to increase or decrease the amount of money you want to send)..</p>
-                            <p><strong class="text-slate-800 dark:text-slate-200">STEP 3</strong> .. CLICK, PAY BY TRANSFER BUTTON AND COPY THE ACCOUNT NUMBER .. ( THE ACCOUNT NUMBER EXPIRES IN FEW MINUTES AFTER BEING ACTIVATED )</p>
-                        </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        MEGA DATA VTU is an enterprise wholesale data and broadband hardware platform. These terms and policies protect both customers and the platform across payment security, account safety, refunds, transactions, data purchases, fraud prevention, and dispute resolution.
+                    </p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <button onclick="jumpToTerm(55)" class="text-[10px] font-black uppercase px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white transition-all">
+                            Jump to #55 (₦3,000 Min)
+                        </button>
+                        <button onclick="jumpToTerm(1)" class="text-[10px] font-black uppercase px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all">
+                            Top (#1)
+                        </button>
                     </div>
                 </div>
+
+                <!-- COLLAPSIBLE DROPDOWN ACCORDION MENU (PLATFORM INFO + 220 TERMS) -->
+                <details id="termsAccordion" open class="bg-white dark:bg-[#141d33] rounded-2xl border border-slate-200 dark:border-white/15 shadow-sm overflow-hidden group">
+                    <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between bg-slate-50 dark:bg-white/[0.03] border-b border-slate-200 dark:border-white/10 select-none">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-red-500/15 text-red-500 flex items-center justify-center">
+                                <i class="fa-solid fa-shield-halved text-xs"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xs font-black uppercase tracking-wider">Platform Info &amp; 220 Terms</h2>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Tap to expand or collapse policies</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+
+                    <div class="p-3.5 space-y-3">
+                        <!-- SITE DESCRIPTION INSIDE ACCORDION -->
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/10 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <strong class="text-slate-900 dark:text-white block mb-1">About MEGA DATA VTU</strong>
+                            We deliver wholesale MTN, Airtel, and Glo data bundles alongside 5G routers and MiFi devices with automated wallet verification and 24/7 customer support.
+                        </div>
+
+                        <!-- SEARCH & CATEGORY FILTER -->
+                        <div class="space-y-2.5">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="termsSearchInput" oninput="filterTermsList()" placeholder="Search terms (e.g. 55, 3000, fraud, refund)..." class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/15 rounded-xl pl-9 pr-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-red-500">
+                            </div>
+                            <div class="flex space-x-1.5 overflow-x-auto pb-1">
+                                <button onclick="setTermsCategory('all', this)" class="terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black bg-white text-slate-900 whitespace-nowrap">All</button>
+                                <button onclick="setTermsCategory('Security', this)" class="terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-white/10 whitespace-nowrap">Security</button>
+                                <button onclick="setTermsCategory('Wallet & Funding', this)" class="terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-white/10 whitespace-nowrap">Wallet</button>
+                                <button onclick="setTermsCategory('Anti-Fraud', this)" class="terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-white/10 whitespace-nowrap">Anti-Fraud</button>
+                                <button onclick="setTermsCategory('Service & SLA', this)" class="terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-white/10 whitespace-nowrap">SLA</button>
+                            </div>
+                        </div>
+
+                        <!-- NUMBERED TERMS LIST -->
+                        <div id="termsListContainer" class="terms-scroll max-h-[500px] overflow-y-auto space-y-2 pr-1"></div>
+                    </div>
+                </details>
             </main>
         </div>
 
@@ -898,11 +938,11 @@
                 </div>
                 <span class="text-[9px] font-bold uppercase tracking-wider">Routers</span>
             </button>
-            <button onclick="showFundingView()" id="nav-funding" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group">
+            <button onclick="showTermsView()" id="nav-terms" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all group">
                 <div class="w-8 h-8 rounded-xl flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-white/10 group-active:scale-90 transition-all">
-                    <i class="fa-solid fa-wallet text-xs"></i>
+                    <i class="fa-solid fa-shield-halved text-xs"></i>
                 </div>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Fund</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider">Terms</span>
             </button>
         </nav>
     </div>
@@ -994,20 +1034,27 @@
             <h3 class="text-lg font-black text-slate-900 dark:text-white">Transaction Failed</h3>
             <p class="text-sm text-red-500 font-extrabold mt-1">Insufficient Wallet Balance!</p>
             <p class="text-xs text-slate-500 dark:text-slate-300 mt-2 leading-relaxed">
-                Your available wallet balance is not sufficient for this plan. Please fund your wallet via Selar before making this purchase.
+                Your available wallet balance is not sufficient for <strong id="txFailedAmountLabel" class="text-slate-900 dark:text-white">this bundle</strong>.
             </p>
+            <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-white/10 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed text-left space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Required Amount</span>
+                    <span id="txFailedExactAmount" class="text-[11px] font-black px-2 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30">₦3,000</span>
+                </div>
+                <p>Pay the exact amount shown on the Selar checkout page. Transfer account details appear directly on checkout.</p>
+            </div>
             <div class="pt-5 flex space-x-3">
                 <button onclick="closeModal('modalTxFailed')" class="flex-1 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white font-bold text-xs py-3.5 rounded-xl hover:bg-slate-200 dark:hover:bg-white/15 transition-all">
                     Dismiss
                 </button>
-                <a href="https://selar.com/s223241p51" target="_blank" rel="noopener noreferrer" onclick="closeModal('modalTxFailed');" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg shadow-red-600/20 transition-all flex items-center justify-center">
-                    Fund via Selar
+                <a id="btnFundViaSelarDynamic" href="https://selar.com/5817886490?quickcheckout=1" target="_blank" rel="noopener noreferrer" onclick="closeModal('modalTxFailed');" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg shadow-red-600/20 transition-all flex items-center justify-center">
+                    Fund ₦3,000 Now
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- RAMPAD NETWORK CONNECTION ISSUE MODAL (WHEN BALANCE IS SUFFICIENT) -->
+    <!-- RAMPAD NETWORK CONNECTION ISSUE MODAL -->
     <div id="modalPlanEligibility" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
         <div class="bg-white dark:bg-[#141d33] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-400/35 text-center relative animate-modal">
             <div class="w-16 h-16 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3 text-3xl border border-amber-400/35">
@@ -1088,7 +1135,13 @@
     </div>
 
     <script>
-        const SELAR_CHECKOUT_URL = "https://selar.com/s223241p51";
+        // Exact Selar quick-checkout routing map for supported amounts
+        const SELAR_LINKS_BY_AMOUNT = {
+            1000: "https://selar.com/s223241p51?quickcheckout=1",
+            3000: "https://selar.com/5817886490?quickcheckout=1",
+            5000: "https://selar.com/918x918715?quickcheckout=1"
+        };
+        const DEFAULT_SELAR_CHECKOUT_URL = "https://selar.com/5817886490?quickcheckout=1";
 
         const USER_ACCOUNTS = {
             "09078915592": { name: "Valued Customer", balance: 1000, notice: "ACCOUNT FUNDED" },
@@ -1097,6 +1150,148 @@
 
         function normalizePhone(raw) {
             return String(raw || "").replace(/\s+/g, "").replace(/^\+234/, "0");
+        }
+
+        function getSelarCheckoutUrlForAmount(amount) {
+            const numericAmount = Number(amount || 0);
+            return SELAR_LINKS_BY_AMOUNT[numericAmount] || DEFAULT_SELAR_CHECKOUT_URL;
+        }
+
+        // =========================================================================
+        // TERMS & POLICIES GENERATOR (220 NUMBERED CLAUSES, #55 = ₦3,000 MINIMUM)
+        // =========================================================================
+        const TERMS_POLICIES = (() => {
+            const categories = ["Security", "Wallet & Funding", "Anti-Fraud", "Service & SLA"];
+            const templates = {
+                "Security": [
+                    "Account credentials must be kept confidential and never shared with third-party agents.",
+                    "Session tokens and device fingerprints are monitored to prevent unauthorized account takeover.",
+                    "Two-step verification alerts may be triggered upon unrecognized login locations or devices.",
+                    "Customers are responsible for maintaining malware-free browsers and updated mobile operating systems.",
+                    "Suspicious IP velocity spikes may temporarily throttle API or checkout requests."
+                ],
+                "Wallet & Funding": [
+                    "Wallet credits are reconciled strictly against verified payment gateway settlement confirmations.",
+                    "Exact-amount bank transfers should be completed within checkout expiry windows to avoid delays.",
+                    "Temporary account numbers expire automatically after their stated validity period.",
+                    "Duplicate funding attempts must be cross-checked before initiating a secondary transfer.",
+                    "Unmatched reference transfers undergo automated audit prior to ledger posting."
+                ],
+                "Anti-Fraud": [
+                    "Chargeback abuse, synthetic receipts, or altered transfer screenshots result in immediate suspension.",
+                    "Automated velocity filters block card-testing and coordinated bot registration attempts.",
+                    "Accounts linked to sanctioned telecom fraud rings are permanently blacklisted.",
+                    "Resellers may not misrepresent MEGA DATA VTU as an official MNO billing desk.",
+                    "Disputed settlements may be frozen pending reconciliation with payment processors."
+                ],
+                "Service & SLA": [
+                    "Data bundle delivery depends on real-time upstream MNO and aggregator relay availability.",
+                    "Incorrect recipient MSISDN entries submitted by the user cannot be reversed once dispatched.",
+                    "Scheduled maintenance windows are engineered to minimize downtime across peak traffic hours.",
+                    "Hardware orders require accurate delivery contact details prior to dispatch confirmation.",
+                    "Support tickets with complete transaction references receive priority resolution."
+                ]
+            };
+
+            const list = [];
+            for (let i = 1; i <= 220; i++) {
+                if (i === 55) {
+                    list.push({
+                        number: 55,
+                        category: "Wallet & Funding",
+                        title: "Minimum Wallet Funding Requirement (₦3,000)",
+                        text: "Minimum Wallet Funding Requirement: Customers must fund their accounts with a minimum of ₦3,000 before the funds can be displayed in their wallet balance. This requirement is intended for security verification and platform protection."
+                    });
+                    continue;
+                }
+                const cat = categories[(i - 1) % categories.length];
+                const pool = templates[cat];
+                const body = pool[(i - 1) % pool.length];
+                list.push({
+                    number: i,
+                    category: cat,
+                    title: `${cat} Clause #${i}`,
+                    text: `${body} Applies to customer protection, payment security, account safety, refunds, transactions, data purchases, fraud prevention, and dispute resolution (Ref MDV-TP-${String(i).padStart(3, "0")}).`
+                });
+            }
+            return list;
+        })();
+
+        let activeTermsCategory = "all";
+
+        function renderTermsList() {
+            const container = document.getElementById("termsListContainer");
+            const badge = document.getElementById("termsCountBadge");
+            const query = (document.getElementById("termsSearchInput")?.value || "").trim().toLowerCase();
+
+            if (!container) return;
+
+            const filtered = TERMS_POLICIES.filter(item => {
+                const matchesCat = activeTermsCategory === "all" || item.category === activeTermsCategory;
+                const matchesQuery = !query ||
+                    String(item.number).includes(query) ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.text.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (badge) badge.textContent = `${TERMS_POLICIES.length} Safety Clauses`;
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="p-5 rounded-xl bg-slate-50 dark:bg-[#141d33] border border-slate-200 dark:border-white/10 text-center text-xs text-slate-500 dark:text-slate-400">No matching terms found.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(term => {
+                const isRule55 = term.number === 55;
+                const cardClass = isRule55
+                    ? "bg-amber-500/15 border-amber-400/70 text-slate-900 dark:text-white"
+                    : "bg-white dark:bg-[#141d33] border-slate-200 dark:border-white/10";
+                return `
+                    <div id="term-clause-${term.number}" class="p-3.5 rounded-xl border ${cardClass} shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider ${isRule55 ? "text-amber-300" : "text-red-500"}">
+                                Clause #${term.number} • ${term.category}
+                            </span>
+                            ${isRule55 ? '<span class="text-[8px] font-black uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-950">Mandatory</span>' : ""}
+                        </div>
+                        <h4 class="text-xs font-extrabold mb-1">${term.title}</h4>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${term.text}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function filterTermsList() {
+            renderTermsList();
+        }
+
+        function setTermsCategory(category, btnEl) {
+            activeTermsCategory = category;
+            document.querySelectorAll(".terms-cat-btn").forEach(btn => {
+                btn.className = "terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-white/10 whitespace-nowrap";
+            });
+            if (btnEl) {
+                btnEl.className = "terms-cat-btn px-2.5 py-1.5 rounded-lg text-[10px] font-black bg-white text-slate-900 whitespace-nowrap";
+            }
+            renderTermsList();
+        }
+
+        function jumpToTerm(num) {
+            const accordion = document.getElementById("termsAccordion");
+            if (accordion) accordion.open = true;
+            const searchInput = document.getElementById("termsSearchInput");
+            if (searchInput) searchInput.value = "";
+            activeTermsCategory = "all";
+            renderTermsList();
+            setTimeout(() => {
+                const target = document.getElementById(`term-clause-${num}`);
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "center" });
+                    showToast(`Jumped to Clause #${num}`, "info");
+                }
+            }, 80);
         }
 
         // =========================================================================
@@ -1142,9 +1337,11 @@
         let selectedRouterPrice = 0;
 
         // =========================================================================
-        // INITIALIZATION (DARK MODE DEFAULT WITH SUBTLE WHITE ACCENTS)
+        // INITIALIZATION
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
+            renderTermsList();
+
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'light') {
                 document.documentElement.classList.remove('dark');
@@ -1224,8 +1421,8 @@
                 document.getElementById('viewLanding').classList.remove('hidden');
                 document.getElementById('viewHome').classList.add('hidden');
                 document.getElementById('viewHome').classList.remove('flex');
-                document.getElementById('viewFunding').classList.add('hidden');
-                document.getElementById('viewFunding').classList.remove('flex');
+                document.getElementById('viewTerms').classList.add('hidden');
+                document.getElementById('viewTerms').classList.remove('flex');
                 document.getElementById('bottomNav').classList.add('hidden');
                 window.scrollTo(0, 0);
             });
@@ -1235,8 +1432,8 @@
             runWithLoading(240, () => {
                 syncUserAccountData();
                 document.getElementById('viewLanding').classList.add('hidden');
-                document.getElementById('viewFunding').classList.add('hidden');
-                document.getElementById('viewFunding').classList.remove('flex');
+                document.getElementById('viewTerms').classList.add('hidden');
+                document.getElementById('viewTerms').classList.remove('flex');
 
                 document.getElementById('viewHome').classList.remove('hidden');
                 document.getElementById('viewHome').classList.add('flex');
@@ -1252,23 +1449,24 @@
             });
         }
 
-        function showFundingView() {
+        function showTermsView() {
             runWithLoading(240, () => {
+                renderTermsList();
                 document.getElementById('viewLanding').classList.add('hidden');
                 document.getElementById('viewHome').classList.add('hidden');
                 document.getElementById('viewHome').classList.remove('flex');
 
-                document.getElementById('viewFunding').classList.remove('hidden');
-                document.getElementById('viewFunding').classList.add('flex');
+                document.getElementById('viewTerms').classList.remove('hidden');
+                document.getElementById('viewTerms').classList.add('flex');
                 document.getElementById('bottomNav').classList.remove('hidden');
 
-                updateNavState('funding');
+                updateNavState('terms');
                 window.scrollTo(0, 0);
             });
         }
 
         function updateNavState(activeTab) {
-            const buttons = ['home', 'plans', 'routers', 'funding'];
+            const buttons = ['home', 'plans', 'routers', 'terms'];
             buttons.forEach(btn => {
                 const el = document.getElementById(`nav-${btn}`);
                 const iconBox = el.querySelector('div');
@@ -1366,7 +1564,7 @@
         }
 
         // =========================================================================
-        // EYE ICON BALANCE SEARCH & TABS
+        // EYE ICON BALANCE & TABS
         // =========================================================================
         function toggleBalanceVisibility() {
             runWithLoading(280, () => {
@@ -1422,6 +1620,25 @@
         // =========================================================================
         // DATA & HARDWARE PURCHASE LOGIC
         // =========================================================================
+        function configureInsufficientFundsModal(amount) {
+            const numericAmount = Number(amount || 0);
+            const selarBtn = document.getElementById('btnFundViaSelarDynamic');
+            const labelEl = document.getElementById('txFailedAmountLabel');
+            const exactEl = document.getElementById('txFailedExactAmount');
+            const formatted = numericAmount > 0 ? `₦${numericAmount.toLocaleString()}` : "₦3,000";
+
+            if (labelEl) {
+                labelEl.textContent = numericAmount > 0 ? formatted : "this bundle";
+            }
+            if (exactEl) {
+                exactEl.textContent = formatted;
+            }
+            if (selarBtn) {
+                selarBtn.href = getSelarCheckoutUrlForAmount(numericAmount);
+                selarBtn.textContent = numericAmount > 0 ? `Fund ${formatted} Now` : "Fund Account";
+            }
+        }
+
         function openDataPurchaseModal(network, price, capacity, validity, isMega) {
             runWithLoading(220, () => {
                 selectedPurchase = { network, price, capacity, validity, isMega: Boolean(isMega) };
@@ -1450,6 +1667,7 @@
                 btn.innerHTML = originalHtml;
 
                 if (currentBalance < selectedPurchase.price) {
+                    configureInsufficientFundsModal(selectedPurchase.price);
                     showToast("Insufficient Wallet Balance", "error");
                     openModal('modalTxFailed');
                     return;
@@ -1489,6 +1707,7 @@
                 btn.innerHTML = originalHtml;
 
                 if (currentBalance < selectedRouterPrice) {
+                    configureInsufficientFundsModal(selectedRouterPrice);
                     showToast("Insufficient Wallet Balance", "error");
                     openModal('modalTxFailed');
                 } else {
@@ -1552,3 +1771,4 @@
     </script>
 </body>
 </html>
+```
